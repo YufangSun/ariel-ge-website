@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ariel Ge - My World</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Fredoka+One&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(135deg, #fce4ec 0%, #e8eaf6 30%, #e0f7fa 60%, #fff9c4 100%);
+      min-height: 100vh;
+      color: #37474f;
+    }
+
+    /* Floating background shapes */
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      opacity: 0.15;
+      z-index: 0;
+      animation: float 8s ease-in-out infinite;
+    }
+    body::before {
+      width: 300px; height: 300px;
+      background: #f48fb1;
+      top: -50px; right: -50px;
+    }
+    body::after {
+      width: 250px; height: 250px;
+      background: #81d4fa;
+      bottom: -30px; left: -30px;
+      animation-delay: 4s;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 48px 32px;
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(10px);
+      border-radius: 28px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+      margin-bottom: 32px;
+    }
+    .hero-photo {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #fff;
+      box-shadow: 0 6px 24px rgba(233,30,99,0.2);
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 42px;
+      background: linear-gradient(135deg, #e91e63, #9c27b0, #2196f3);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+    .hero .subtitle {
+      font-size: 18px;
+      color: #78909c;
+      font-weight: 500;
+    }
+    .hero .tagline {
+      margin-top: 16px;
+      font-size: 15px;
+      color: #90a4ae;
+      font-style: italic;
+    }
+
+    /* Editable fields */
+    [contenteditable="true"] {
+      outline: none;
+      border-radius: 8px;
+      transition: background 0.2s, box-shadow 0.2s;
+      cursor: text;
+      position: relative;
+    }
+    [contenteditable="true"]:hover {
+      background: rgba(255,111,145,0.08);
+      box-shadow: inset 0 0 0 1px rgba(255,111,145,0.2);
+    }
+    [contenteditable="true"]:focus {
+      background: rgba(255,255,255,0.95);
+      box-shadow: 0 0 0 2px #ff6f91;
+      padding: 4px 8px;
+    }
+
+    /* Save button */
+    .save-bar {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 900;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .save-btn, .reset-btn {
+      font-family: 'Fredoka One', cursive;
+      font-size: 15px;
+      border: none;
+      border-radius: 16px;
+      padding: 12px 28px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    }
+    .save-btn {
+      background: linear-gradient(135deg, #ff6f91, #ff9a76);
+      color: white;
+    }
+    .save-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 24px rgba(255,111,145,0.4);
+    }
+    .reset-btn {
+      background: rgba(255,255,255,0.9);
+      color: #78909c;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 10px 20px;
+    }
+    .reset-btn:hover {
+      transform: scale(1.05);
+      color: #e91e63;
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 80px;
+      right: 24px;
+      background: #2e7d32;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      z-index: 1000;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.3s, transform 0.3s;
+      pointer-events: none;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* About Me */
+    .about-me {
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      padding: 32px 36px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      margin-bottom: 32px;
+      text-align: center;
+      border-top: 4px solid #ff6f91;
+    }
+    .about-me h2 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 24px;
+      color: #ff6f91;
+      margin-bottom: 14px;
+    }
+    .about-me p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #546e7a;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+    .about-loves {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    .love-tag {
+      padding: 8px 20px;
+      border-radius: 24px;
+      font-size: 15px;
+      font-weight: 600;
+      color: white;
+    }
+    .love-skating { background: linear-gradient(135deg, #7c4dff, #536dfe); }
+    .love-pickleball { background: linear-gradient(135deg, #00c853, #69f0ae); color: #1b5e20; }
+    .love-cats { background: linear-gradient(135deg, #ff6f91, #ff9a76); }
+
+    /* Cards Grid */
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    }
+
+    .card-icon {
+      font-size: 36px;
+      margin-bottom: 12px;
+    }
+    .card h2 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+    .card p, .card li {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #546e7a;
+    }
+    .card ul {
+      list-style: none;
+      padding: 0;
+    }
+    .card ul li {
+      padding: 4px 0;
+      padding-left: 20px;
+      position: relative;
+    }
+    .card ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 12px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    /* Color themes per card */
+    .card-piano { border-top: 4px solid #e91e63; }
+    .card-piano h2 { color: #e91e63; }
+    .card-piano ul li::before { background: #f48fb1; }
+
+    .card-math { border-top: 4px solid #2196f3; }
+    .card-math h2 { color: #2196f3; }
+    .card-math ul li::before { background: #81d4fa; }
+
+    .card-reading { border-top: 4px solid #ff9800; }
+    .card-reading h2 { color: #ff9800; }
+    .card-reading ul li::before { background: #ffcc80; }
+
+    .card-science { border-top: 4px solid #9c27b0; }
+    .card-science h2 { color: #9c27b0; }
+    .card-science ul li::before { background: #ce93d8; }
+
+    /* Full-width card */
+    .card-full {
+      grid-column: 1 / -1;
+      border-top: 4px solid #4caf50;
+    }
+    .card-full h2 { color: #4caf50; }
+
+    .activities {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .activity-tag {
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: white;
+    }
+    .tag-green { background: linear-gradient(135deg, #66bb6a, #43a047); }
+    .tag-blue { background: linear-gradient(135deg, #42a5f5, #1e88e5); }
+    .tag-pink { background: linear-gradient(135deg, #ec407a, #d81b60); }
+    .tag-purple { background: linear-gradient(135deg, #ab47bc, #8e24aa); }
+    .tag-orange { background: linear-gradient(135deg, #ffa726, #fb8c00); }
+
+    /* Gallery Section */
+    .gallery-section {
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      margin-bottom: 28px;
+    }
+    .gallery-section h2 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+    .gallery-section .gallery-desc {
+      font-size: 14px;
+      color: #90a4ae;
+      margin-bottom: 20px;
+    }
+    .gallery-artwork { border-top: 4px solid #e91e63; }
+    .gallery-artwork h2 { color: #e91e63; }
+    .gallery-wallpaper { border-top: 4px solid #2196f3; }
+    .gallery-wallpaper h2 { color: #2196f3; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .gallery-item {
+      display: flex;
+      align-items: center;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #f5f5f5;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .gallery-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    }
+    .gallery-thumb {
+      width: 72px;
+      height: 72px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .gallery-thumb img {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-item-info {
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      flex: 1;
+      min-width: 0;
+    }
+    .gallery-item-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #37474f;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+      margin-right: 8px;
+    }
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+    .download-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+    .download-btn:hover {
+      transform: scale(1.1);
+    }
+    .gallery-artwork .download-btn {
+      background: #fce4ec;
+      color: #e91e63;
+    }
+    .gallery-artwork .download-btn:hover { background: #f8bbd0; }
+    .gallery-wallpaper .download-btn {
+      background: #e3f2fd;
+      color: #2196f3;
+    }
+    .gallery-wallpaper .download-btn:hover { background: #bbdefb; }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 12px;
+      box-shadow: 0 12px 48px rgba(0,0,0,0.5);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 24px;
+      color: #b0bec5;
+      font-size: 13px;
+    }
+
+    @media (max-width: 640px) {
+      .cards { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 32px; }
+      .hero-photo { width: 120px; height: 120px; }
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Hero -->
+    <div class="hero">
+      <img src="photos/2026-01-14_boba_tea_2.jpeg" alt="Ariel Ge" class="hero-photo">
+      <h1>Ariel Ge</h1>
+      <p class="subtitle">Canterbury Christian School</p>
+      <p class="tagline">Curious learner, piano player, math explorer, and stargazer</p>
+    </div>
+
+    <!-- About Me -->
+    <div class="about-me">
+      <h2>About Me</h2>
+      <p>Hi there! I'm Ariel, and I'm 11 years old. I love figure skating, playing pickleball, and hanging out with cats. I also enjoy drawing, playing piano, and exploring math and science. Welcome to my world!</p>
+      <div class="about-loves">
+        <span class="love-tag love-skating">&#9968; Figure Skating</span>
+        <span class="love-tag love-pickleball">&#127955; Pickleball</span>
+        <span class="love-tag love-cats">&#128049; Cats</span>
+      </div>
+    </div>
+
+    <!-- Interest Cards -->
+    <div class="cards">
+
+      <div class="card card-piano">
+        <div class="card-icon">&#127929;</div>
+        <h2>Piano</h2>
+        <ul>
+          <li>Learning classical piano pieces</li>
+          <li>Playing Amazing Grace</li>
+          <li>Practicing reading sheet music</li>
+        </ul>
+      </div>
+
+      <div class="card card-math">
+        <div class="card-icon">&#129518;</div>
+        <h2>Math</h2>
+        <ul>
+          <li>Wukong Math Program (Level M2)</li>
+          <li>Completed Terms C and D</li>
+          <li>Problem solving and logic puzzles</li>
+        </ul>
+      </div>
+
+      <div class="card card-reading">
+        <div class="card-icon">&#128218;</div>
+        <h2>Reading</h2>
+        <ul>
+          <li>Tiptoes</li>
+          <li>Stepping Stones</li>
+          <li>Secrets and Surprises</li>
+        </ul>
+      </div>
+
+      <div class="card card-science">
+        <div class="card-icon">&#128301;</div>
+        <h2>Science</h2>
+        <p>Explored the Milky Way galaxy for a school project, learning about the spiral arms of our galaxy and how it looks in the night sky.</p>
+      </div>
+
+      <div class="card card-full">
+        <div class="card-icon">&#127774;</div>
+        <h2>Activities & Fun</h2>
+        <div class="activities">
+          <span class="activity-tag tag-pink">Piano</span>
+          <span class="activity-tag tag-blue">Wukong Math</span>
+          <span class="activity-tag tag-purple">Calligraphy</span>
+          <span class="activity-tag tag-green">Summer Camps</span>
+          <span class="activity-tag tag-orange">Reading</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Artwork Gallery -->
+    <div class="gallery-section gallery-artwork">
+      <h2>&#127912; My Artwork</h2>
+      <p class="gallery-desc">Illustrations, characters, and creative drawings. Click to view full size!</p>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <div class="gallery-thumb" onclick="openLightbox(this.querySelector('img'))"><img src="artwork/20240621_cat-gazing.jpg" alt="Cat Gazing"></div>
+          <div class="gallery-item-info">
+            <span class="gallery-item-title">Cat Gazing</span>
+            <a class="download-btn" href="artwork/20240621_cat-gazing.jpg" download title="Download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-thumb" onclick="openLightbox(this.querySelector('img'))"><img src="artwork/20240724_cat-in-books.JPG" alt="Cat in Books"></div>
+          <div class="gallery-item-info">
+            <span class="gallery-item-title">Cat in Books</span>
+            <a class="download-btn" href="artwork/20240724_cat-in-books.JPG" download title="Download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-thumb" onclick="openLightbox(this.querySelector('img'))"><img src="artwork/20240921_happy&sad.jpg" alt="Happy & Sad"></div>
+          <div class="gallery-item-info">
+            <span class="gallery-item-title">Happy & Sad</span>
+            <a class="download-btn" href="artwork/20240921_happy&sad.jpg" download title="Download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-thumb" onclick="openLightbox(this.querySelector('img'))"><img src="artwork/20241120_cat_astronauts.jpg" alt="Cat Astronauts"></div>
+          <div class="gallery-item-info">
+            <span class="gallery-item-title">Cat Astronauts</span>
+            <a class="download-btn" href="artwork/20241120_cat_astronauts.jpg" download title="Download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-thumb" onclick="openLightbox(this.querySelector('img'))"><img src="artwork/20241219_cat.jpg" alt="Cat"></div>
+          <div class="gallery-item-info">
+            <span class="gallery-item-title">Cat</span>
+            <a class="download-btn" href="artwork/20241219_cat.jpg" download title="Download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-thumb" onclick="openLightbox(this.querySelector('img'))"><img src="artwork/20250118_pear.jpg" alt="Pear"></div>
+          <div class="gallery-item-info">
+            <span class="gallery-item-title">Pear</span>
+            <a class="download-btn" href="artwork/20250118_pear.jpg" download title="Download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-thumb" onclick="openLightbox(this.querySelector('img'))"><img src="artwork/The_Sacred_Onyx_Dragon_Bracelet.png" alt="The Sacred Onyx Dragon Bracelet"></div>
+          <div class="gallery-item-info">
+            <span class="gallery-item-title">Sacred Onyx Dragon Bracelet</span>
+            <a class="download-btn" href="artwork/The_Sacred_Onyx_Dragon_Bracelet.png" download title="Download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-thumb" onclick="openLightbox(this.querySelector('img'))"><img src="artwork/The_Rainbow_Tree.png" alt="The Rainbow Tree"></div>
+          <div class="gallery-item-info">
+            <span class="gallery-item-title">The Rainbow Tree</span>
+            <a class="download-btn" href="artwork/The_Rainbow_Tree.png" download title="Download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-thumb" onclick="openLightbox(this.querySelector('img'))"><img src="artwork/Color_Bunny_.png" alt="Color Bunny"></div>
+          <div class="gallery-item-info">
+            <span class="gallery-item-title">Color Bunny</span>
+            <a class="download-btn" href="artwork/Color_Bunny_.png" download title="Download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-thumb" onclick="openLightbox(this.querySelector('img'))"><img src="artwork/Pink_Kitty_.png" alt="Pink Kitty"></div>
+          <div class="gallery-item-info">
+            <span class="gallery-item-title">Pink Kitty</span>
+            <a class="download-btn" href="artwork/Pink_Kitty_.png" download title="Download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-thumb" onclick="openLightbox(this.querySelector('img'))"><img src="artwork/Blue_Doggy_.png" alt="Blue Doggy"></div>
+          <div class="gallery-item-info">
+            <span class="gallery-item-title">Blue Doggy</span>
+            <a class="download-btn" href="artwork/Blue_Doggy_.png" download title="Download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-thumb" onclick="openLightbox(this.querySelector('img'))"><img src="artwork/Unicorn_Utopia_.png" alt="Unicorn Utopia"></div>
+          <div class="gallery-item-info">
+            <span class="gallery-item-title">Unicorn Utopia</span>
+            <a class="download-btn" href="artwork/Unicorn_Utopia_.png" download title="Download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-thumb" onclick="openLightbox(this.querySelector('img'))"><img src="artwork/Moon_Exploration_.png" alt="Moon Exploration"></div>
+          <div class="gallery-item-info">
+            <span class="gallery-item-title">Moon Exploration</span>
+            <a class="download-btn" href="artwork/Moon_Exploration_.png" download title="Download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-thumb" onclick="openLightbox(this.querySelector('img'))"><img src="artwork/Future_City_.png" alt="Future City"></div>
+          <div class="gallery-item-info">
+            <span class="gallery-item-title">Future City</span>
+            <a class="download-btn" href="artwork/Future_City_.png" download title="Download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-thumb" onclick="openLightbox(this.querySelector('img'))"><img src="artwork/Map_of_Felleria_(Color).png" alt="Map of Felleria (Color)"></div>
+          <div class="gallery-item-info">
+            <span class="gallery-item-title">Map of Felleria (Color)</span>
+            <a class="download-btn" href="artwork/Map_of_Felleria_(Color).png" download title="Download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-thumb" onclick="openLightbox(this.querySelector('img'))"><img src="artwork/Map_of_Felleria_(Paper).png" alt="Map of Felleria (Paper)"></div>
+          <div class="gallery-item-info">
+            <span class="gallery-item-title">Map of Felleria (Paper)</span>
+            <a class="download-btn" href="artwork/Map_of_Felleria_(Paper).png" download title="Download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-thumb" onclick="openLightbox(this.querySelector('img'))"><img src="artwork/Poppy's_Blue_Haven.png" alt="Poppy's Blue Haven"></div>
+          <div class="gallery-item-info">
+            <span class="gallery-item-title">Poppy's Blue Haven</span>
+            <a class="download-btn" href="artwork/Poppy's_Blue_Haven.png" download title="Download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-thumb" onclick="openLightbox(this.querySelector('img'))"><img src="artwork/Poppy's_Pink_Haven.png" alt="Poppy's Pink Haven"></div>
+          <div class="gallery-item-info">
+            <span class="gallery-item-title">Poppy's Pink Haven</span>
+            <a class="download-btn" href="artwork/Poppy's_Pink_Haven.png" download title="Download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-thumb" onclick="openLightbox(this.querySelector('img'))"><img src="artwork/Grafitti.png" alt="Graffiti"></div>
+          <div class="gallery-item-info">
+            <span class="gallery-item-title">Graffiti</span>
+            <a class="download-btn" href="artwork/Grafitti.png" download title="Download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-thumb" onclick="openLightbox(this.querySelector('img'))"><img src="artwork/Artist_says_Oops.png" alt="Artist Says Oops"></div>
+          <div class="gallery-item-info">
+            <span class="gallery-item-title">Artist Says Oops</span>
+            <a class="download-btn" href="artwork/Artist_says_Oops.png" download title="Download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-thumb" onclick="openLightbox(this.querySelector('img'))"><img src="artwork/Bamboo_Shoots_of_Fire.png" alt="Bamboo Shoots of Fire"></div>
+          <div class="gallery-item-info">
+            <span class="gallery-item-title">Bamboo Shoots of Fire</span>
+            <a class="download-btn" href="artwork/Bamboo_Shoots_of_Fire.png" download title="Download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-thumb" onclick="openLightbox(this.querySelector('img'))"><img src="artwork/Chaos_Draw_time_approx_50sec.png" alt="Chaos Draw"></div>
+          <div class="gallery-item-info">
+            <span class="gallery-item-title">Chaos Draw</span>
+            <a class="download-btn" href="artwork/Chaos_Draw_time_approx_50sec.png" download title="Download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-thumb" onclick="openLightbox(this.querySelector('img'))"><img src="artwork/Color_Stripes_.png" alt="Color Stripes"></div>
+          <div class="gallery-item-info">
+            <span class="gallery-item-title">Color Stripes</span>
+            <a class="download-btn" href="artwork/Color_Stripes_.png" download title="Download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-thumb" onclick="openLightbox(this.querySelector('img'))"><img src="artwork/Untitled_Artwork.png" alt="Untitled Artwork"></div>
+          <div class="gallery-item-info">
+            <span class="gallery-item-title">Untitled Artwork</span>
+            <a class="download-btn" href="artwork/Untitled_Artwork.png" download title="Download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wallpapers Gallery -->
+    <div class="gallery-section gallery-wallpaper">
+      <h2>&#127744; Wallpapers</h2>
+      <p class="gallery-desc">Abstract designs and patterns, perfect for backgrounds!</p>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <div class="gallery-thumb" onclick="openLightbox(this.querySelector('img'))"><img src="wallpapers/Wonderworld_Sky.png" alt="Wonderworld Sky"></div>
+          <div class="gallery-item-info">
+            <span class="gallery-item-title">Wonderworld Sky</span>
+            <a class="download-btn" href="wallpapers/Wonderworld_Sky.png" download title="Download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-thumb" onclick="openLightbox(this.querySelector('img'))"><img src="wallpapers/The_Need_To_See_The_Clouds.png" alt="The Need To See The Clouds"></div>
+          <div class="gallery-item-info">
+            <span class="gallery-item-title">The Need To See The Clouds</span>
+            <a class="download-btn" href="wallpapers/The_Need_To_See_The_Clouds.png" download title="Download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-thumb" onclick="openLightbox(this.querySelector('img'))"><img src="wallpapers/Mints.png" alt="Mints"></div>
+          <div class="gallery-item-info">
+            <span class="gallery-item-title">Mints</span>
+            <a class="download-btn" href="wallpapers/Mints.png" download title="Download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-thumb" onclick="openLightbox(this.querySelector('img'))"><img src="wallpapers/Candy_Colors.png" alt="Candy Colors"></div>
+          <div class="gallery-item-info">
+            <span class="gallery-item-title">Candy Colors</span>
+            <a class="download-btn" href="wallpapers/Candy_Colors.png" download title="Download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-thumb" onclick="openLightbox(this.querySelector('img'))"><img src="wallpapers/Lively.png" alt="Lively"></div>
+          <div class="gallery-item-info">
+            <span class="gallery-item-title">Lively</span>
+            <a class="download-btn" href="wallpapers/Lively.png" download title="Download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-thumb" onclick="openLightbox(this.querySelector('img'))"><img src="wallpapers/Through_The_Blue_Lens.png" alt="Through The Blue Lens"></div>
+          <div class="gallery-item-info">
+            <span class="gallery-item-title">Through The Blue Lens</span>
+            <a class="download-btn" href="wallpapers/Through_The_Blue_Lens.png" download title="Download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-thumb" onclick="openLightbox(this.querySelector('img'))"><img src="wallpapers/Calm.png" alt="Calm"></div>
+          <div class="gallery-item-info">
+            <span class="gallery-item-title">Calm</span>
+            <a class="download-btn" href="wallpapers/Calm.png" download title="Download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-thumb" onclick="openLightbox(this.querySelector('img'))"><img src="wallpapers/Baby_Blue.png" alt="Baby Blue"></div>
+          <div class="gallery-item-info">
+            <span class="gallery-item-title">Baby Blue</span>
+            <a class="download-btn" href="wallpapers/Baby_Blue.png" download title="Download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-thumb" onclick="openLightbox(this.querySelector('img'))"><img src="wallpapers/Optical.png" alt="Optical"></div>
+          <div class="gallery-item-info">
+            <span class="gallery-item-title">Optical</span>
+            <a class="download-btn" href="wallpapers/Optical.png" download title="Download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-thumb" onclick="openLightbox(this.querySelector('img'))"><img src="wallpapers/Polygold.png" alt="Polygold"></div>
+          <div class="gallery-item-info">
+            <span class="gallery-item-title">Polygold</span>
+            <a class="download-btn" href="wallpapers/Polygold.png" download title="Download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+      <img src="" alt="Full size preview" id="lightbox-img">
+    </div>
+
+    <div class="footer">
+      Made with love for Ariel Ge
+    </div>
+  </div>
+
+  <!-- Save bar & toast -->
+  <div class="save-bar">
+    <button class="reset-btn" onclick="resetEdits()">Reset</button>
+    <button class="save-btn" onclick="saveEdits()">Save Changes</button>
+  </div>
+  <div class="toast" id="toast">Saved!</div>
+
+  <script>
+    // Lightbox
+    function openLightbox(img) {
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.classList.add('active');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // Editable text — make all text elements editable
+    const editableSelectors = [
+      '.hero h1', '.hero .subtitle', '.hero .tagline',
+      '.about-me h2', '.about-me > p',
+      '.love-tag',
+      '.card h2', '.card p', '.card li',
+      '.gallery-section h2', '.gallery-section .gallery-desc',
+      '.gallery-item-title',
+      '.footer'
+    ];
+
+    const editableEls = [];
+    editableSelectors.forEach(sel => {
+      document.querySelectorAll(sel).forEach(el => {
+        el.setAttribute('contenteditable', 'true');
+        el.setAttribute('spellcheck', 'false');
+        el.dataset.editId = 'edit-' + editableEls.length;
+        editableEls.push(el);
+      });
+    });
+
+    // Save edits to localStorage
+    function saveEdits() {
+      const data = {};
+      editableEls.forEach(el => {
+        data[el.dataset.editId] = el.innerHTML;
+      });
+      localStorage.setItem('ariel-page-edits', JSON.stringify(data));
+      showToast('Saved!');
+    }
+
+    // Load saved edits from localStorage
+    function loadEdits() {
+      const saved = localStorage.getItem('ariel-page-edits');
+      if (!saved) return;
+      const data = JSON.parse(saved);
+      editableEls.forEach(el => {
+        if (data[el.dataset.editId] !== undefined) {
+          el.innerHTML = data[el.dataset.editId];
+        }
+      });
+    }
+
+    // Reset to original
+    function resetEdits() {
+      if (confirm('Reset all text to the original? This cannot be undone.')) {
+        localStorage.removeItem('ariel-page-edits');
+        location.reload();
+      }
+    }
+
+    // Toast notification
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    // Load saved edits on page load
+    loadEdits();
+  </script>
+</body>
+</html>
