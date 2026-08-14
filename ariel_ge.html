@@ -310,6 +310,35 @@
     .tag-purple { background: linear-gradient(135deg, #ab47bc, #8e24aa); }
     .tag-orange { background: linear-gradient(135deg, #ffa726, #fb8c00); }
 
+    /* Awards */
+    .awards-section {
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      padding: 28px 32px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      margin-bottom: 32px;
+      border-top: 4px solid #ffb300;
+    }
+    .awards-section h2 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 24px;
+      color: #ffb300;
+      margin-bottom: 16px;
+    }
+    .award-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: linear-gradient(135deg, #fff8e1, #fffde7);
+      border-radius: 14px;
+      padding: 16px 20px;
+    }
+    .award-icon { font-size: 32px; flex-shrink: 0; }
+    .award-info { display: flex; flex-direction: column; gap: 4px; }
+    .award-title { font-size: 16px; font-weight: 700; color: #37474f; }
+    .award-meta { font-size: 13px; color: #90a4ae; }
+
     /* Gallery Section */
     .gallery-section {
       background: rgba(255,255,255,0.8);
@@ -520,6 +549,18 @@
         </div>
       </div>
 
+    </div>
+
+    <!-- Awards -->
+    <div class="awards-section">
+      <h2>&#127942; Awards</h2>
+      <div class="award-item">
+        <div class="award-icon">&#127942;</div>
+        <div class="award-info">
+          <span class="award-title">High Merit &mdash; &ldquo;Whispering Sky&rdquo;</span>
+          <span class="award-meta">CelebratingArt.com Spring 2026 Contest &bull; Grade 6 &bull; Shen Fine Arts Studio, TX</span>
+        </div>
+      </div>
     </div>
 
     <!-- Artwork Gallery -->
@@ -739,6 +780,42 @@
           <div class="gallery-item-info">
             <span class="gallery-item-title">Untitled Artwork</span>
             <a class="download-btn" href="artwork/Untitled_Artwork.png" download title="Download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-thumb" onclick="openLightbox(this.querySelector('img'))"><img src="artwork/Whispering_Sky.jpeg" alt="Whispering Sky"></div>
+          <div class="gallery-item-info">
+            <span class="gallery-item-title">Whispering Sky</span>
+            <a class="download-btn" href="artwork/Whispering_Sky.jpeg" download title="Download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-thumb" onclick="openLightbox(this.querySelector('img'))"><img src="artwork/Portrait_Study.jpeg" alt="Portrait Study"></div>
+          <div class="gallery-item-info">
+            <span class="gallery-item-title">Portrait Study</span>
+            <a class="download-btn" href="artwork/Portrait_Study.jpeg" download title="Download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-thumb" onclick="openLightbox(this.querySelector('img'))"><img src="artwork/Birch_Stream.jpeg" alt="Birch Stream"></div>
+          <div class="gallery-item-info">
+            <span class="gallery-item-title">Birch Stream</span>
+            <a class="download-btn" href="artwork/Birch_Stream.jpeg" download title="Download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-thumb" onclick="openLightbox(this.querySelector('img'))"><img src="artwork/Lemon_Still_Life.jpeg" alt="Lemon Still Life"></div>
+          <div class="gallery-item-info">
+            <span class="gallery-item-title">Lemon Still Life</span>
+            <a class="download-btn" href="artwork/Lemon_Still_Life.jpeg" download title="Download">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             </a>
           </div>
